@@ -1,0 +1,195 @@
+/* Turkey Run — warm Thanksgiving styling.
+ *
+ * Palette: pumpkin orange, cranberry red, harvest gold, and deep autumn
+ * brown on a cream background, so the game reads as Thanksgiving at a
+ * glance even in a still screenshot. The turkey itself is drawn on the
+ * canvas (see game.js); this stylesheet dresses the page around it: the
+ * header, the HUD strip, the canvas frame, the overlay card, and the
+ * control hints underneath.
+ */
+
+:root {
+  --cream: #fff6e5;
+  --paper: #fffdf6;
+  --pumpkin: #e8641c;
+  --pumpkin-dark: #b64a10;
+  --cranberry: #a31621;
+  --gold: #f2a541;
+  --leaf: #5b7c2a;
+  --bark: #4a2c14;
+  --ink: #2e1a0c;
+  --muted: #7a5a3a;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(242, 165, 65, 0.25), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(232, 100, 28, 0.18), transparent 45%),
+    var(--cream);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+.stage-wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+
+.topbar { text-align: center; margin-bottom: 12px; }
+
+.topbar h1 {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+  color: var(--cranberry);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.7);
+}
+
+.tagline {
+  margin: 6px 0 0;
+  font-size: 16px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* --- Game shell: HUD strip, canvas frame, overlay card, footer hints. --- */
+
+.game-shell {
+  background: var(--paper);
+  border: 3px solid var(--bark);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(74, 44, 20, 0.25);
+  overflow: hidden;
+}
+
+.hud {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, var(--pumpkin), var(--pumpkin-dark));
+  color: #fff;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+}
+
+.hud-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.hud-value {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.canvas-wrap {
+  position: relative;
+  background: #f7d9a0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  outline: none;
+}
+
+canvas:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}
+
+/* The overlay covers the canvas on the title and end screens, and hides
+ * itself while a run is in progress so nothing blocks the play field. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(46, 26, 12, 0.45);
+  padding: 20px;
+}
+
+.overlay.hidden { display: none; }
+
+.overlay-card {
+  max-width: 560px;
+  width: 100%;
+  background: var(--paper);
+  border: 3px solid var(--gold);
+  border-radius: 16px;
+  padding: 24px 28px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.overlay-card h2 {
+  margin: 0 0 8px;
+  font-size: 34px;
+  color: var(--cranberry);
+}
+
+.overlay-card p { margin: 8px 0; font-size: 16px; line-height: 1.5; }
+
+.overlay-card .big-emoji { font-size: 54px; line-height: 1; }
+
+.overlay-card .final-stats {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--pumpkin-dark);
+}
+
+.big-button {
+  margin-top: 14px;
+  padding: 12px 30px;
+  font-size: 19px;
+  font-weight: 800;
+  font-family: inherit;
+  color: #fff;
+  background: linear-gradient(180deg, var(--pumpkin), var(--pumpkin-dark));
+  border: 2px solid var(--bark);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--bark);
+}
+
+.big-button:hover { filter: brightness(1.08); }
+.big-button:active { transform: translateY(3px); box-shadow: none; }
+
+.controls {
+  padding: 12px 18px 14px;
+  background: #fbeecd;
+  border-top: 2px dashed var(--gold);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.controls p { margin: 4px 0; }
+.controls .hint { color: var(--muted); }
+
+@media (max-width: 640px) {
+  .topbar h1 { font-size: 32px; }
+  .hud-value { font-size: 18px; }
+  .hud-item { min-width: 0; }
+  .overlay-card { padding: 18px; }
+  .overlay-card h2 { font-size: 26px; }
+}

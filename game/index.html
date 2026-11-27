@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turkey Run — Escape the Thanksgiving Table!</title>
+  <!--
+    Turkey Run: a Thanksgiving escape game.
+    A turkey runs for its life across a farmyard while a farmer chases it,
+    ovens glow hot in its path, and carving knives whistle past. Reach the
+    far fence with your feathers intact and you escape dinner forever.
+    Everything here is local: no network requests, no fonts fetched from
+    the web, no trackers. Open this file in desktop Chrome and play.
+  -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage-wrap">
+    <header class="topbar">
+      <h1>🦃 Turkey Run</h1>
+      <p class="tagline">Escape the farmer. Dodge the ovens. Outrun the carving knife.</p>
+    </header>
+
+    <!--
+      The whole game is drawn on this one canvas. The HUD above the canvas
+      shows the live score, distance and lives; the overlay panel inside the
+      canvas area swaps between the title screen, the pause hint, and the
+      end screens (caught / escaped). Buttons on the overlay are real
+      buttons, so the game is fully playable with the mouse alone too.
+    -->
+    <section class="game-shell" aria-label="Turkey Run game">
+      <div class="hud" id="hud">
+        <div class="hud-item"><span class="hud-label">Score</span><span class="hud-value" id="hud-score">0</span></div>
+        <div class="hud-item"><span class="hud-label">Distance</span><span class="hud-value" id="hud-distance">0 m</span></div>
+        <div class="hud-item"><span class="hud-label">Lives</span><span class="hud-value" id="hud-lives">♥♥♥</span></div>
+        <div class="hud-item"><span class="hud-label">Best</span><span class="hud-value" id="hud-best">0</span></div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="game" width="960" height="540" tabindex="0"
+                aria-label="Turkey Run play field. Use arrow keys or W A S D to move, Space to flap."></canvas>
+
+        <div class="overlay" id="overlay">
+          <div class="overlay-card" id="overlay-card">
+            <!-- Filled in by game.js: title screen, caught screen, escaped screen. -->
+          </div>
+        </div>
+      </div>
+
+      <footer class="controls">
+        <p><strong>Move:</strong> Arrow keys / W A S D &nbsp;·&nbsp; <strong>Flap (jump):</strong> Space / W / ↑ &nbsp;·&nbsp; <strong>Click / tap</strong> the field to steer toward the pointer &nbsp;·&nbsp; <strong>Start / restart:</strong> Enter</p>
+        <p class="hint">Grab corn for +50 points. A feather pickup shields you from one hit. Reach 2,500&nbsp;m and you escape for good!</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
